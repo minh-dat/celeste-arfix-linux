@@ -1,6 +1,6 @@
 # Celeste any aspect ratio: native Linux port
 
-Port of the Celeste fix from [SteamAnyAspectRatioMods](https://github.com/TLin-Y/SteamAnyAspectRatioMods) by TLin-Y (MIT) to the native Linux version of Celeste 1.4.0.0.
+Port of the Celeste mod from [SteamAnyAspectRatioMods](https://github.com/TLin-Y/SteamAnyAspectRatioMods) by TLin-Y (MIT) to the native Linux version of Celeste 1.4.0.0.
 
 - `src/Celeste_ARFix.cs`: the original fix, almost unchanged (see `changes-to-Celeste_ARFix.diff`)
 - `src/Boot.cs`: replaces the Windows loader and installs the fix before the first frame
