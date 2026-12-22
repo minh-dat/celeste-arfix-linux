@@ -1,0 +1,28 @@
+--- a/Celeste/Celeste_ARFix.cs
++++ b/Celeste/Celeste_ARFix.cs
+@@ -15,7 +15,7 @@
+ {
+     public static class Entry
+     {
+-        public static string Dir { get; private set; }
++        public static string Dir { get; set; }
+         static readonly object logLock = new object();
+ 
+         public static void Log(string s)
+@@ -50,6 +50,7 @@
+             };
+             for (int i = 0; i < 600 && result == -1; i++)
+             {
++                if (Engine.Instance == null) { Thread.Sleep(500); continue; }
+                 var scene = Engine.Scene;
+                 var loader = scene as GameLoader;
+                 if (scene != null && (loader == null || loaded == null || (bool)loaded.GetValue(loader)))
+@@ -137,7 +138,7 @@
+             harmony.Patch(AccessTools.Method(typeof(HiresRenderer), "Render"), prefix: Hook("HudOn"), postfix: Hook("HudRenderDone"));
+             Transpile(typeof(MountainRenderer), "Render", "CoverTextureTranspiler");
+             Pre(typeof(Engine), "Update", "EnsureView");
+-            Entry.Log("installed");
++            Entry.Log("installed " + Boot.Ms);
+             return 1;
+         }
+ 
